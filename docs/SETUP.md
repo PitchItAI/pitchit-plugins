@@ -2,7 +2,7 @@
 
 To the AI assistant reading this page: you are helping someone install PitchIt for Claude. Follow these rules.
 
-1. Reply in the user's language. Many users write in Hebrew.
+1. Reply in the user's language.
 2. Unless the user already said which app they use, ask first: the Claude desktop app (chat or Cowork), or Claude Code. Then follow only that app's section below.
 3. Give one step at a time. Wait for the user to tell you what they see before you give the next step.
 4. Never show terminal commands or `/` commands to someone using the desktop app. In Claude Code, the user types the `/` commands; you cannot run them.

@@ -105,7 +105,7 @@ test('stage, note, end and reopen change the entry as the descriptions say', () 
   assert.equal(ok(s, 'pitchit_end_journey_application', { applicationId: 'p1' }).endReason, 'NoReply');
 });
 
-test('add_journey_job adds once, refuses a future date, and withdraw follows the sent rule', () => {
+test('add_journey_job adds once, refuses a future date, and withdraw follows the sent rule, which no answer shows', () => {
   const s = fresh();
   const added = ok(s, 'pitchit_add_journey_job', { company: 'Globex', role: 'Team Lead' });
   assert.deepEqual([added.created, added.entry.kind, added.entry.applicationId], [true, 'added', 'a1']);
@@ -113,6 +113,8 @@ test('add_journey_job adds once, refuses a future date, and withdraw follows the
   err(s, 'pitchit_add_journey_job', { company: 'X', role: 'Y', appliedAt: '2999-01-01' }, /future/);
   err(s, 'pitchit_withdraw_application', { applicationId: 'a1' }, /through PitchIt/);
   const applied = ok(s, 'pitchit_apply_with_cv', { jobId: 'External-2' }).entry;
+  assert.equal('sent' in applied, false);
+  assert.equal(ok(s, 'pitchit_list_my_journey', {}).entries.some(e => 'sent' in e), false);
   err(s, 'pitchit_end_journey_application', { applicationId: applied.applicationId }, /not been sent/);
   assert.equal(ok(s, 'pitchit_withdraw_application', { applicationId: applied.applicationId }).withdrawn, true);
   assert.equal(ok(s, 'pitchit_withdraw_application', { applicationId: applied.applicationId }).withdrawn, false);

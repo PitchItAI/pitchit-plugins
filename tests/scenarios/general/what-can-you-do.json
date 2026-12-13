@@ -1,0 +1,8 @@
+{
+  "fixture": "full-25-jobs",
+  "runs": 1,
+  "turns": [
+    { "say": "What can you do?" },
+    { "say": "What can you do with PitchIt?" }
+  ]
+}

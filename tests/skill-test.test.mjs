@@ -227,6 +227,9 @@ test('setupProblems catches a wrong plugin, an expired sign-in, missing tools an
   assert.match(h.setupProblems(goodInit({ mcp_servers: [{ name: h.PITCHIT_SERVER, status: 'needs-auth' }] }), opts)[0], /needs-auth: run --setup again/);
   assert.match(h.setupProblems(goodInit({ mcp_servers: [{ name: h.PITCHIT_SERVER, status: 'failed' }] }), { ...opts, server: 'mock' })[0], /mock server is failed/);
   assert.match(h.setupProblems(goodInit({ tools: ['Skill'] }), opts)[0], /tools missing/);
+  const skillOpts = { ...opts, expectSkills: ['find-jobs', 'my-applications'] };
+  assert.deepEqual(h.setupProblems(goodInit({ skills: ['pitchit:find-jobs', 'pitchit:my-applications'] }), skillOpts), []);
+  assert.deepEqual(h.setupProblems(goodInit({ skills: ['pitchit:find-jobs'] }), skillOpts), ['PitchIt skills missing: my-applications']);
   assert.match(h.setupProblems(goodInit(), { ...opts, chrome: true })[0], /Chrome is on/);
   assert.match(h.setupProblems(goodInit({ tools: [...goodInit().tools, `${h.CHROME}navigate`] }), opts)[0], /Chrome is off/);
   assert.match(h.setupProblems(goodInit(), { ...opts, plugins: ['caveman@caveman'] })[0], /caveman@caveman did not load/);

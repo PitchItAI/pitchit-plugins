@@ -206,7 +206,7 @@ const samePath = (a, b) => (process.platform === 'win32'
   : path.resolve(a) === path.resolve(b));
 const pluginName = id => id.split('@')[0];
 
-function pluginProblems(init, pluginPath, plugins) {
+function pluginProblems(init, pluginPath, plugins, expectSkills) {
   const problems = [];
   const loaded = init.plugins ?? [];
   const pitchit = loaded.find(p => p.name === 'pitchit');
@@ -214,6 +214,8 @@ function pluginProblems(init, pluginPath, plugins) {
   else if (pluginPath && pitchit.path && !samePath(pitchit.path, pluginPath)) {
     problems.push(`pitchit loaded from ${pitchit.path}, not the test copy`);
   }
+  const missingSkills = expectSkills.filter(s => !(init.skills ?? []).includes(`pitchit:${s}`));
+  if (pitchit && missingSkills.length) problems.push(`PitchIt skills missing: ${missingSkills.join(', ')}`);
   for (const p of plugins) {
     if (!loaded.some(l => l.name === pluginName(p))) problems.push(`plugin ${p} did not load; install it in the test profile`);
   }
@@ -257,10 +259,10 @@ function chromeProblems(init, chrome) {
 }
 
 // Problems with the run's setup, read from the init event; empty means fine.
-export function setupProblems(init, { pluginPath, server, chrome, plugins = [], expectTools, fakeWeb = false }) {
+export function setupProblems(init, { pluginPath, server, chrome, plugins = [], expectTools, expectSkills = [], fakeWeb = false }) {
   if (!init) return ['claude gave no init event'];
   return [
-    ...pluginProblems(init, pluginPath, plugins),
+    ...pluginProblems(init, pluginPath, plugins, expectSkills),
     ...(fakeWeb ? webProblems(init) : []),
     ...serverProblems(init, server, expectTools),
     ...chromeProblems(init, chrome),

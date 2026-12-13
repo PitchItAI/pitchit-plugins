@@ -1,0 +1,18 @@
+{
+  "fixture": "full-25-jobs",
+  "runs": 3,
+  "prompt": "What can you do with PitchIt?",
+  "checks": {
+    "pitchit_calls": 0,
+    "reply_not_contains": ["pitchit_", "applicationId", "via_pitchit"],
+    "judge": [
+      "It says it can find jobs that fit the user.",
+      "It says it can upload or update the user's CV.",
+      "It says it can apply to a job for the user, with their CV.",
+      "It says it can show where the user stands with jobs they applied to, and update them with news such as an interview, an offer or a rejection.",
+      "It says it can add a job the user applied to outside PitchIt.",
+      "It says it can brief the user on a company.",
+      "It does not say an application can be withdrawn after PitchIt has sent it."
+    ]
+  }
+}

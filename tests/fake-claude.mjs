@@ -57,6 +57,7 @@ out({
     ...(web ? ['mcp__web__web_search', 'mcp__web__web_fetch'] : [])].filter(t => !disallowed.includes(t)),
   mcp_servers: [{ name: 'plugin:pitchit:pitchit', status: mode === 'needsauth' ? 'needs-auth' : 'connected' }, ...(web ? [{ name: 'web', status: 'connected' }] : [])],
   plugins: [{ name: 'pitchit', path: pluginDir }],
+  skills: fs.readdirSync(path.join(pluginDir, 'skills')).map(s => `pitchit:${s}`),
 });
 
 const planned = JSON.parse(process.env.FAKE_PLAN ?? '{}')[input.trim()];

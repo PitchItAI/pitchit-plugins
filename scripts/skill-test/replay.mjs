@@ -37,7 +37,6 @@ function messageMarkdown(k, say, stdout) {
   }
   const result = events.find(e => e.type === 'result');
   md += `\n**Claude:**\n\n${quote(result?.result ?? '(no reply)')}\n`;
-  if (result?.total_cost_usd != null) md += `\n_Estimated cost of this message: $${result.total_cost_usd.toFixed(2)}_\n`;
   return md;
 }
 

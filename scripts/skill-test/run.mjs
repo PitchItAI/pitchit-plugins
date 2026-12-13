@@ -14,6 +14,8 @@ import { mergeRecords, parseRecord, shownText } from './stream.mjs';
 import { asList, plural, readJson, readJsonLines, writeJson } from './util.mjs';
 
 const cvName = profile => profile?.latestCv?.fileName ?? null;
+const skillNames = pluginDir => fs.readdirSync(path.join(pluginDir, 'skills'), { withFileTypes: true })
+  .filter(d => d.isDirectory()).map(d => d.name);
 
 // My Journey and the CV's file name, from the mock's state file, or the fixture's before any call.
 function stateOf(stateFile, fixture) {
@@ -123,7 +125,7 @@ export async function runOnce(sc, n, ctx) {
       if (k === 0) {
         const problems = setupProblems(rec.init, {
           pluginPath: copy, server: kind, chrome: sc.chrome, plugins: sc.plugins,
-          expectTools: isMock ? contractTools : READS, fakeWeb: Boolean(webConfigFile),
+          expectTools: isMock ? contractTools : READS, expectSkills: skillNames(copy), fakeWeb: Boolean(webConfigFile),
         });
         if (problems.length) {
           if (diedEarly(rec, res)) problems.push(exitNote(res, 500));

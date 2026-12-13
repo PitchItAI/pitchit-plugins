@@ -664,6 +664,7 @@ test('e2e mock: --replay writes each message, the calls with their answers, the 
   assert.match(md, /\*\*PitchIt: pitchit_apply_with_cv\*\* `\{"jobId":"External-301"\}`\n  - answer: `\{"created":true/);
   assert.match(md, /\*\*fake web: web_search\*\*/);
   assert.match(md, /> Note saved\./);
+  assert.doesNotMatch(md, /cost/i, 'no cost per message');
   assert.match(md, /- CV: example-cv\.pdf\n- External-301 at Other; notes: Interview is about C#/);
 });
 

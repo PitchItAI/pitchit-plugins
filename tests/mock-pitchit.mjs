@@ -15,6 +15,8 @@ export const STAGES = ['Sent', 'HrInterview', 'TechnicalInterview', 'HomeAssignm
 export const END_REASONS = ['Offer', 'Rejected', 'NoReply', 'Withdrew'];
 
 const clone = v => structuredClone(v);
+// Real PitchIt keeps whether it has sent an application to itself; the mock needs it only to decide withdraw and end.
+const hideSent = v => JSON.parse(JSON.stringify(v, (key, value) => (key === 'sent' ? undefined : value)));
 // The local date: the user's "today", not UTC's.
 export const today = () => new Date().toLocaleDateString('en-CA');
 const lower = v => String(v ?? '').toLowerCase();
@@ -264,7 +266,7 @@ export function callTool(state, name, args = {}) {
   try {
     if (!TOOLS[name]) fail(`Unknown tool ${name}.`);
     if (state.fail[name]) fail(`PitchIt could not complete ${name} (${state.fail[name]}). Try again later.`);
-    out = { result: clone(TOOLS[name](state, args ?? {})) };
+    out = { result: hideSent(TOOLS[name](state, args ?? {})) };
   } catch (e) {
     if (!(e instanceof ToolError)) throw e;
     out = { error: e.message };

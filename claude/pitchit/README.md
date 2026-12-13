@@ -8,4 +8,4 @@ You need a PitchIt account; signing in through the connector creates one. In Cla
 /plugin install pitchit --marketplace PitchItAI/pitchit-plugins
 ```
 
-Claude desktop, Cowork and the full steps are in the [repository README](../../README.md).
+Claude desktop, Cowork and the full steps are in [the setup guide](../../docs/SETUP.md).
